@@ -1,162 +1,121 @@
 <!doctype html>
 <html lang="zh-CN">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#020407" />
-    <meta name="description" content="TokenVolt 企业级大模型服务：主流模型 API、专属资源池、私有化部署，以及可观测、可治理的稳定 Token 供给。" />
-    <title>TokenVolt｜企业级大模型与 Token 服务</title>
-    <link rel="stylesheet" href="./styles.css?v=20260926-1" />
-  </head>
-  <body>
-    <main id="experience" class="experience" data-view="home" data-lead-endpoint="./api/leads">
-      <h1 class="sr-only">TokenVolt 企业级大模型与 Token 服务</h1>
-
-      <header class="site-header">
-        <a class="brand" href="#home" data-scene="home" aria-label="TokenVolt 首页">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="theme-color" content="#020407"/>
+<meta name="description" content="北京贰零贰零科技发展有限公司运营 TokenVolt，面向企业提供大模型 API 接入、用量管理与技术支持。查看行业资讯、可选模型和人工开户流程。"/>
+<title>北京贰零贰零科技发展有限公司｜TokenVolt 企业大模型 API 服务</title>
+<link rel="stylesheet" href="./styles.css?v=20261216-icp3"/>
+</head>
+<body>
+<div id="experience" class="experience" data-view="home" data-sales="preview" data-lead-endpoint="./api/leads">
+<header class="site-header">
+<a class="brand" href="#home" data-scene="home" aria-label="TokenVolt 首页">
           <span class="brand__lockup" aria-hidden="true">
             <img class="brand__layer brand__layer--color" src="./tokenvolt-logo-premium-black-wordmark.png" alt="" />
             <img class="brand__layer brand__layer--light" src="./tokenvolt-logo-premium-black-wordmark.png" alt="" />
             <span class="brand__layer brand__layer--glint"></span>
           </span>
         </a>
-
-        <nav class="primary-nav" aria-label="主导航">
-          <button class="nav-item is-active" type="button" data-scene="home" aria-current="page">首页</button>
-          <button class="nav-item" type="button" data-scene="solutions">解决方案</button>
-          <button class="nav-item" type="button" data-scene="cases">客户案例</button>
-          <button class="nav-item" type="button" data-scene="about">关于我们</button>
-          <button class="nav-item" type="button" data-scene="contact">联系我们</button>
-        </nav>
-
-        <div class="header-actions">
-          <a class="demo-button login-button" href="https://ack.tokenvolt.net/">
-            <span>登录</span>
-            <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9h9M10 5.5 13.5 9 10 12.5" /></svg>
-          </a>
-          <button class="demo-button header-demo-button" type="button" data-scene="contact">
-            <span>预约演示</span>
-            <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9h9M10 5.5 13.5 9 10 12.5" /></svg>
-          </button>
-        </div>
-      </header>
-
-      <section class="visual-stage" aria-label="TokenVolt 服务能力交互展示">
-        <div class="chip-scene chip-scene--master" aria-hidden="true"></div>
-        <div class="chip-scene chip-scene--interior" aria-hidden="true"></div>
-        <canvas id="circuit-canvas" aria-hidden="true"></canvas>
-
-        <div class="power-wave" aria-hidden="true"></div>
-        <div class="power-flare" aria-hidden="true"></div>
-
-        <div class="content-stack">
-          <article class="content-panel is-active" data-panel="home" aria-hidden="false">
-            <div class="panel-inner panel-inner--home">
-              <h2 class="hero-title">企业级大模型<br />服务能力</h2>
-              <p class="hero-copy">连接主流模型与异构算力，为企业提供稳定、透明、可持续优化的 Token 供给。</p>
-              <div class="journey-rail" aria-label="TokenVolt 服务链路">
-                <span class="journey-line" aria-hidden="true"></span>
-                <div><i aria-hidden="true"></i><b>算力接入</b></div>
-                <div><i aria-hidden="true"></i><b>模型部署</b></div>
-                <div><i aria-hidden="true"></i><b>服务治理</b></div>
-                <div><i aria-hidden="true"></i><b>运维优化</b></div>
-              </div>
-              <div class="hero-actions">
-                <button class="button button--primary" type="button" data-scene="contact">预约演示</button>
-                <button class="button button--secondary" type="button" data-scene="solutions">了解解决方案</button>
-              </div>
-            </div>
-          </article>
-
-          <article class="content-panel content-panel--scroll" data-panel="solutions" aria-hidden="true">
-            <div class="panel-inner panel-inner--wide">
-              <div class="section-heading">
-                <div>
-                  <p class="section-index">01 / SOLUTIONS</p>
-                  <h2 class="section-title">统一接入，按业务边界<br />选择交付方式</h2>
-                </div>
-                <p class="section-copy">从标准模型 API 到专属资源与私有化部署，在同一治理体系下获得稳定、可观测的模型服务。</p>
-              </div>
-
-              <div class="solution-matrix">
-                <section class="solution-track solution-track--primary">
-                  <div class="track-number">01</div>
-                  <div class="track-body">
-                    <h3>标准模型 API</h3>
-                    <p>统一 API、鉴权、限流、账单和用量分析，覆盖文本、推理、代码、图像与视频生成等主流模型能力。</p>
-                    <div class="model-cloud" aria-label="支持的主流模型">
-                      <span><img src="./assets/model-deepseek.svg" alt="" aria-hidden="true" />DeepSeek</span>
-                      <span><img src="./assets/model-zhipu.svg" alt="" aria-hidden="true" />智谱 GLM</span>
-                      <span><img src="./assets/model-kimi.svg" alt="" aria-hidden="true" />月之暗面 K3</span>
-                      <span><img src="./assets/model-seedance.svg" alt="" aria-hidden="true" />Seedance</span>
-                      <span class="model-cloud__more" aria-label="更多主流模型">更多主流模型</span>
-                    </div>
-                    <div class="billing-line"><b>灵活计费</b><span>按量后付</span><span>余额预存</span><span>多账户统一结算</span></div>
-                    <div class="discount-block">
-                      <span>主流模型参考折扣</span>
-                      <strong>官方刊例价的 4–8 折</strong>
-                      <small>实际价格随模型、采购规模与承诺周期确定</small>
-                    </div>
-                  </div>
-                </section>
-
-                <section class="solution-track">
-                  <div class="track-number">02</div>
-                  <div class="track-body">
-                    <h3>专属资源池</h3>
-                    <p>为稳定业务量预留独享推理资源，支持包量或月度承诺，提供明确的并发边界、容量规划与扩缩容机制。</p>
-                    <ul class="track-list"><li>资源与流量隔离</li><li>包量 / 月度承诺</li><li>峰值容量保障</li><li>专属观测报表</li></ul>
-                  </div>
-                </section>
-
-                <section class="solution-track">
-                  <div class="track-number">03</div>
-                  <div class="track-body">
-                    <h3>私有化部署</h3>
-                    <p>部署在客户云、专属集群或本地环境，适合对数据边界、资源隔离、系统集成和自主运维有明确要求的场景。</p>
-                    <ul class="track-list"><li>客户环境交付</li><li>异构算力适配</li><li>业务系统集成</li><li>持续运维优化</li></ul>
-                  </div>
-                </section>
-              </div>
-
-              <div class="sla-strip" aria-label="可观测服务指标">
-                <div><span>TTFT</span><b>首次回复延迟</b><em>优于行业常规基线</em><p>更快返回首个 Token，缩短用户等待感，提升实时对话体验与交互转化。</p></div>
-                <div><span>P90</span><b>端到端延迟</b><em>优于行业长尾基线</em><p>聚焦慢请求与高峰波动，避免平均值掩盖问题，保障长尾场景体验。</p></div>
-                <div><span>TPS / TPM</span><b>吞吐能力</b><em>高于行业通用基线</em><p>相同资源预算承载更多并发，支撑容量评估、峰值规划与成本优化。</p></div>
-                <div><span>SLA</span><b>成功率与可用性</b><em>优于行业常规水平</em><p>通过异常归因、主动告警与服务复盘，减少失败调用和业务中断。</p></div>
-              </div>
-              <p class="sla-note">行业基线会因模型、区域、业务负载与部署方式而变化，正式服务指标以实测结果及双方约定的 SLA 为准。</p>
-            </div>
-          </article>
-
-          <article class="content-panel content-panel--scroll" data-panel="cases" aria-hidden="true">
-            <div class="panel-inner panel-inner--wide">
-              <div class="section-heading section-heading--compact">
-                <div>
-                  <p class="section-index">02 / PRODUCTION PROOF</p>
-                  <h2 class="section-title">规模与稳定性，来自<br />真实生产验证</h2>
-                </div>
-                <p class="section-copy">以历史内部生产数据、训练集群运营经验和持续监控体系，支撑企业级 Token 服务交付。</p>
-              </div>
-
-              <div class="proof-grid">
-                <section class="proof-stat">
-                  <strong>1 亿 <small>TPM+</small></strong>
-                  <h3>历史内部 Token 服务供给能力</h3>
-                  <p>覆盖高并发模型调用与峰值流量场景，通过统一入口、弹性路由和容量治理维持稳定输出。</p>
-                  <span>TPM：Tokens Per Minute，每分钟处理 Token 数</span>
-                </section>
-                <section class="proof-stat">
-                  <strong>98<small class="proof-stat__unit--spaced">%+</small></strong>
-                  <h3>训练任务集群月度 ETTR</h3>
-                  <p>以月度有效训练时长占比衡量集群可用效率，覆盖故障恢复、任务调度与资源利用的综合运营表现。</p>
-                  <span>ETTR：Effective Training Time Ratio，有效训练时长占比</span>
-                </section>
-              </div>
-
-              <section class="partner-section" aria-labelledby="partner-title">
-                <div class="partner-heading"><h3 id="partner-title">合作客户与生态伙伴</h3><p>从模型、云平台到算力基础设施，共同服务企业 AI 场景。</p></div>
-                <div class="partner-grid">
+<nav class="primary-nav" id="main-menu" aria-label="主导航"><a class="nav-item" aria-current="page" href="#home" data-scene="home">首页</a><a class="nav-item" href="#insights" data-scene="insights">行业资讯</a><a class="nav-item" href="#solutions" data-scene="solutions">解决方案</a><a class="nav-item" href="#models" data-scene="models">模型广场</a><a class="nav-item" href="#cases" data-scene="cases">应用案例</a><a class="nav-item" href="#about" data-scene="about">关于我们</a><a class="nav-item" href="#contact" data-scene="contact">联系我们</a><a class="signup-mobile" href="#contact" data-scene="contact">申请注册</a></nav>
+<div class="tools"><a class="signup" href="#contact" data-scene="contact">申请注册</a><a class="account" href="https://ack.tokenvolt.net/" target="_blank" rel="noopener noreferrer">客户登录<svg aria-hidden="true" class="arr" viewBox="0 0 20 20"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
+<button type="button" id="toggle" aria-expanded="false" aria-label="展开导航" aria-controls="main-menu"><span></span><span></span></button></div>
+</header>
+<div class="visual-stage" aria-hidden="true">
+ <div class="chip-scene chip-scene--master"></div><div class="chip-scene chip-scene--interior"></div>
+ <canvas id="circuit-canvas"></canvas><div class="power-wave"></div><div class="power-flare"></div><div class="veil"></div>
+</div>
+<main id="content">
+<noscript>您可发送邮件至 <a href="mailto:contact@erlingerling.com">contact@erlingerling.com</a> 申请开通。浏览行业资讯与完整模型信息需启用 JavaScript。</noscript>
+<article class="panel home" data-panel="home">
+  <div class="hero">
+    <p class="kicker">TOKENVOLT <span>/</span> MODEL API</p>
+    <h1>企业级大模型<br/><em>API 服务</em></h1>
+    <p class="lede">通过统一接口调用文本、代码与视频模型，<br class="wide"/>按模型管理用量与费用。</p>
+    <div class="buttons"><a class="btn primary" href="#contact" data-scene="contact" >申请开通<svg aria-hidden="true" class="arr" viewBox="0 0 20 20"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a><a class="btn secondary" href="#models" data-scene="models" >查看模型<svg aria-hidden="true" class="arr" viewBox="0 0 20 20"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a></div>
+  </div>
+  <div class="brands" aria-label="可选模型系列"><a href="#models" data-scene="models" data-open="deepseek" aria-label="查看 DeepSeek 模型"><img class="model-icon" src="./assets/model-deepseek.svg" alt=""/>DeepSeek</a><a href="#models" data-scene="models" data-open="zhipu" aria-label="查看 GLM 模型"><img class="model-icon" src="./assets/model-zhipu.svg" alt=""/>GLM</a><a href="#models" data-scene="models" data-open="kimi" aria-label="查看 Kimi 模型"><img class="model-icon" src="./assets/model-kimi.svg" alt=""/>Kimi</a><a href="#models" data-scene="models" data-open="seedance" aria-label="查看 Seedance 模型"><img class="model-icon" src="./assets/model-seedance.svg" alt=""/>Seedance</a></div>
+</article>
+<article class="panel" data-panel="insights" hidden>
+ <div class="heading"><div><p class="kicker">01　/　INSIGHTS</p><h2>行业资讯</h2></div>
+ <p class="reading-note"><strong>行业资讯需付费观看，每条收费一元。</strong><br/>摘要免费。微信支付后，由人工核账并邮件发送单篇 PDF。</p></div>
+ <div class="report-list">
+  <button type="button" class="report" data-issue="TV-01" data-title="互联网智能科技｜缓存命中了，账单能省多少？" aria-haspopup="dialog" aria-controls="purchase">
+   <span class="report-cover"><img src="./assets/insight-01.svg" width="840" height="260" alt=""/><span>TV-01</span></span>
+   <span class="report-body">
+    <span class="report-tag">互联网智能科技<span>缓存计费</span></span>
+    <strong>缓存命中了，账单能省多少？</strong><span class="report-blurb">80% 的输入命中缓存，为什么账单只少了 24%？用一张分项账单算清差别。</span>
+    <span class="report-more"><span>¥1.00 <small>/ 篇</small></span><span>购买全文 <svg aria-hidden="true" class="arr" viewBox="0 0 20 20"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></span></span>
+   </span>
+  </button>
+  <button type="button" class="report" data-issue="TV-02" data-title="互联网软件开发｜首字很快，为什么还要等很久？" aria-haspopup="dialog" aria-controls="purchase">
+   <span class="report-cover"><img src="./assets/insight-02.svg" width="840" height="260" alt=""/><span>TV-02</span></span>
+   <span class="report-body">
+    <span class="report-tag">互联网软件开发<span>接口性能</span></span>
+    <strong>首字很快，为什么还要等很久？</strong><span class="report-blurb">把一次流式请求拆成三段，看懂首字延迟、输出速度和用户实际等待时间的关系。</span>
+    <span class="report-more"><span>¥1.00 <small>/ 篇</small></span><span>购买全文 <svg aria-hidden="true" class="arr" viewBox="0 0 20 20"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></span></span>
+   </span>
+  </button>
+  <button type="button" class="report" data-issue="TV-03" data-title="互联网软件开发｜视频任务超时，应该重新提交吗？" aria-haspopup="dialog" aria-controls="purchase">
+   <span class="report-cover"><img src="./assets/insight-03.svg" width="840" height="260" alt=""/><span>TV-03</span></span>
+   <span class="report-body">
+    <span class="report-tag">互联网软件开发<span>视频生成</span></span>
+    <strong>视频任务超时，应该重新提交吗？</strong><span class="report-blurb">提交后没有拿到任务编号，直接重试可能多生成一条视频。怎样判断下一步该查还是该重发？</span>
+    <span class="report-more"><span>¥1.00 <small>/ 篇</small></span><span>购买全文 <svg aria-hidden="true" class="arr" viewBox="0 0 20 20"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></span></span>
+   </span>
+  </button>
+  <button type="button" class="report" data-issue="TV-04" data-title="互联网智能科技｜选模型，每次调用便宜就够了吗？" aria-haspopup="dialog" aria-controls="purchase">
+   <span class="report-cover"><img src="./assets/insight-04.svg" width="840" height="260" alt=""/><span>TV-04</span></span>
+   <span class="report-body">
+    <span class="report-tag">互联网智能科技<span>模型选型</span></span>
+    <strong>选模型，每次调用便宜就够了吗？</strong><span class="report-blurb">两款模型处理同一批工单，把重试和人工复核算进去，采购结论可能刚好相反。</span>
+    <span class="report-more"><span>¥1.00 <small>/ 篇</small></span><span>购买全文 <svg aria-hidden="true" class="arr" viewBox="0 0 20 20"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></span></span>
+   </span>
+  </button>
+  <button type="button" class="report" data-issue="TV-05" data-title="互联网智能科技｜知识库里有两份报价，模型该信哪份？" aria-haspopup="dialog" aria-controls="purchase">
+   <span class="report-cover"><img src="./assets/insight-05.svg" width="840" height="260" alt=""/><span>TV-05</span></span>
+   <span class="report-body">
+    <span class="report-tag">互联网智能科技<span>知识检索</span></span>
+    <strong>知识库里有两份报价，模型该信哪份？</strong><span class="report-blurb">新旧版本同时被检索到，先核对适用范围和生效时间。以一次企业报价查询为例。</span>
+    <span class="report-more"><span>¥1.00 <small>/ 篇</small></span><span>购买全文 <svg aria-hidden="true" class="arr" viewBox="0 0 20 20"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></span></span>
+   </span>
+  </button>
+  <button type="button" class="report" data-issue="TV-06" data-title="互联网软件开发｜月底对账，如何找出多算的一笔？" aria-haspopup="dialog" aria-controls="purchase">
+   <span class="report-cover"><img src="./assets/insight-06.svg" width="840" height="260" alt=""/><span>TV-06</span></span>
+   <span class="report-body">
+    <span class="report-tag">互联网软件开发<span>账单核对</span></span>
+    <strong>月底对账，如何找出多算的一笔？</strong><span class="report-blurb">跨月请求、重复导入和逐行取整都会产生差额。按小时缩小范围，再追到单条请求。</span>
+    <span class="report-more"><span>¥1.00 <small>/ 篇</small></span><span>购买全文 <svg aria-hidden="true" class="arr" viewBox="0 0 20 20"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></span></span>
+   </span>
+  </button>
+ </div>
+ <div class="tail"><span>资讯购买无需注册。核账、补发与退款请联系 <a href="mailto:contact@erlingerling.com">contact@erlingerling.com</a></span><a class="btn plain" href="#contact" data-scene="contact">联系我们 ↗</a></div>
+</article>
+<article class="panel" data-panel="solutions" hidden>
+ <div class="heading"><div><p class="kicker">02　/　SOLUTIONS</p><h2>解决方案</h2></div><p>根据流量规模、部署环境和数据处理要求，选择适合企业的接入方式。</p></div>
+ <div class="sols"><div class="solution"><span class="num">01</span><h3>标准模型 API</h3><b>已有应用，想快速接入多个模型</b><p>通过统一的 API 入口调用不同模型，用企业账户管理密钥和用量。</p><small>模型选型 / 接口联调 / 账单核对</small><a class="btn plain" href="#contact" data-scene="contact" data-product="标准模型 API">咨询方案<svg aria-hidden="true" class="arr" viewBox="0 0 20 20"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a></div><div class="solution"><span class="num">02</span><h3>专属资源池</h3><b>流量稳定，对并发和延迟有要求</b><p>根据峰值并发、请求量与响应时间目标，评估资源规模和预留周期。</p><small>容量评估 / 资源隔离 / 峰值保障</small><a class="btn plain" href="#contact" data-scene="contact" data-product="专属资源池">咨询方案<svg aria-hidden="true" class="arr" viewBox="0 0 20 20"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a></div><div class="solution"><span class="num">03</span><h3>私有化部署</h3><b>已有算力，需控制数据处理范围</b><p>结合客户云、专属集群或本地环境，评估模型适配、部署和运维分工。</p><small>硬件适配 / 联合测试 / 运维交接</small><a class="btn plain" href="#contact" data-scene="contact" data-product="私有化部署">咨询方案<svg aria-hidden="true" class="arr" viewBox="0 0 20 20"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a></div></div>
+ <div class="tail"><span>还在选型？可先比较模型用途和计费方式。</span><a class="btn plain" href="#models" data-scene="models" >查看模型<svg aria-hidden="true" class="arr" viewBox="0 0 20 20"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a></div>
+</article>
+<article class="panel" data-panel="models" hidden>
+ <div class="heading"><div><p class="kicker">03　/　MODELS</p><h2>模型广场</h2></div><p>选择模型查看典型用途和计费方式。可用版本和能力范围由商务团队在开通前确认。</p></div>
+ <div class="filters" role="group" aria-label="筛选模型"><button type="button" data-filter="all" aria-pressed="false">全部模型</button><button type="button" data-filter="text" aria-pressed="false">文本与推理</button><button type="button" data-filter="code" aria-pressed="false">编程与工具</button><button type="button" data-filter="video" aria-pressed="false">视频生成</button></div>
+ <div class="rows"><details data-model="deepseek" data-cats="text code">
+    <summary><span class="model-brand"><img class="model-icon" src="./assets/model-deepseek.svg" alt=""/><strong>DeepSeek<small>深度求索</small></strong></span><span class="category">推理与代码</span><span class="desc">代码生成、复杂问题分析与结构化信息提取。</span><span class="expand" aria-hidden="true"></span></summary>
+    <div class="model-more"><div><b>开发助手</b><p>把需求说明和现有接口传给模型，生成调用示例与单元测试，交由开发人员复核。</p></div><div><b>费用计算</b><p>按普通输入、缓存读取和输出的实际用量分项计费，具体项目随版本而定。</p></div><a class="btn small" href="#contact" data-scene="contact" data-product="DeepSeek">申请接入<svg aria-hidden="true" class="arr" viewBox="0 0 20 20"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a></div></details><details data-model="zhipu" data-cats="text code">
+    <summary><span class="model-brand"><img class="model-icon" src="./assets/model-zhipu.svg" alt=""/><strong>GLM<small>智谱</small></strong></span><span class="category">对话与工具调用</span><span class="desc">企业问答、文档整理及工具调用。</span><span class="expand" aria-hidden="true"></span></summary>
+    <div class="model-more"><div><b>企业知识库</b><p>将检索到的资料与问题一同提交，生成可供核实的答复草稿。</p></div><div><b>费用计算</b><p>按普通输入、缓存读取和输出的实际用量分项计费，具体项目随版本而定。</p></div><a class="btn small" href="#contact" data-scene="contact" data-product="GLM">申请接入<svg aria-hidden="true" class="arr" viewBox="0 0 20 20"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a></div></details><details data-model="kimi" data-cats="text">
+    <summary><span class="model-brand"><img class="model-icon" src="./assets/model-kimi.svg" alt=""/><strong>Kimi<small>月之暗面</small></strong></span><span class="category">长文档分析</span><span class="desc">长文本梳理、多份材料对照与报告撰写。</span><span class="expand" aria-hidden="true"></span></summary>
+    <div class="model-more"><div><b>长文档审阅</b><p>从多份材料中提取口径、日期和关键指标，汇总成对照表。</p></div><div><b>费用计算</b><p>按普通输入、缓存读取和输出的实际用量分项计费，具体项目随版本而定。</p></div><a class="btn small" href="#contact" data-scene="contact" data-product="Kimi">申请接入<svg aria-hidden="true" class="arr" viewBox="0 0 20 20"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a></div></details><details data-model="seedance" data-cats="video">
+    <summary><span class="model-brand"><img class="model-icon" src="./assets/model-seedance.svg" alt=""/><strong>Seedance<small>火山引擎</small></strong></span><span class="category">视频生成</span><span class="desc">通过文本描述或参考图像生成视频。</span><span class="expand" aria-hidden="true"></span></summary>
+    <div class="model-more"><div><b>创意视频</b><p>提交有权使用的素材和镜头描述，创建生成任务，再按任务编号查询结果。</p></div><div><b>费用计算</b><p>按具体版本约定的视频用量单位核算，确认分辨率、时长及参考素材类型。</p></div><a class="btn small" href="#contact" data-scene="contact" data-product="Seedance">申请接入<svg aria-hidden="true" class="arr" viewBox="0 0 20 20"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a></div></details></div>
+</article>
+<article class="panel" data-panel="cases" hidden>
+ <div class="heading"><div><p class="kicker">04　/　USE CASES</p><h2>应用案例</h2></div><p>从一项具体任务开始评估模型能力，先用小批量样本验证结果，再决定接入范围。</p></div>
+ <div class="case-line"><b>客服辅助</b><p>将产品手册、常见问答和售后流程接入知识库。模型根据检索到的段落起草回复，由客服核对后发送。</p><span>文本问答</span></div>
+ <div class="case-line"><b>软件研发</b><p>通过 API 对接内部研发工具，辅助解释代码、整理接口说明和补充测试用例。按模型统计团队用量。</p><span>代码生成</span></div>
+ <div class="case-line"><b>电商内容制作</b><p>运营人员提交获得授权的商品图和分镜描述，按任务编号跟踪视频生成进度，筛选素材后交付剪辑。</p><span>视频生成</span></div>
+ <section class="partners"><h3>模型与云服务生态</h3><div class="partner-grid">
                   <a class="partner-card partner-card--zhipu" href="https://www.zhipuai.cn/zh" target="_blank" rel="noopener noreferrer" aria-label="访问智谱官网">
                     <img src="./assets/partner-zhipu.svg" alt="智谱" /><span>模型与平台生态</span>
                   </a>
@@ -184,77 +143,107 @@
                   <a class="partner-card partner-card--cloud partner-card--tianyi" href="https://www.ctyun.cn/" target="_blank" rel="noopener noreferrer" aria-label="访问天翼云官网">
                     <img src="./assets/partner-tianyi-cloud.png" alt="天翼云" /><span>云与算力服务</span>
                   </a>
-                </div>
-                <p class="data-note">以上指标为历史运营表现，用于说明既有工程能力，不构成对未来结果的单独承诺。</p>
-              </section>
-            </div>
-          </article>
-
-          <article class="content-panel content-panel--scroll" data-panel="about" aria-hidden="true">
-            <div class="panel-inner panel-inner--wide panel-inner--about">
-              <div class="about-heading">
-                <div><p class="section-index">03 / ABOUT TOKENVOLT</p><h2 class="section-title">长期做难而正确的<br />基础设施工作</h2></div>
-              </div>
-
-              <div class="team-grid">
-                <div class="team-statement">
-                  <span>团队能力</span>
-                  <h3>从算力、模型到在线服务的完整交付经验</h3>
-                  <p>团队成员来自字节火山、腾讯、百度、滴滴出行等大型科技企业，具备大规模在线系统、模型推理、异构算力、平台工程与 SRE 的长期实践。我们以工程确定性连接模型能力与真实业务，并覆盖模型选型与评测、推理服务优化、集群与网络、服务治理、稳定性运营和企业系统集成。</p>
-                  <div class="competency-list"><b>模型工程</b><b>异构算力</b><b>平台治理</b><b>SRE</b></div>
-                </div>
-              </div>
-
-              <section class="request-journey">
-                <div class="request-title"><span>方案评估</span><h3>从一个明确的业务请求开始</h3><p>四项信息足以让我们形成第一版成本、性能与部署建议。</p></div>
-                <ol>
-                  <li><span>01</span><p>目标模型与业务场景</p></li>
-                  <li><span>02</span><p>日用量、峰值并发与时延要求</p></li>
-                  <li><span>03</span><p>API、专属资源池或私有化部署</p></li>
-                  <li><span>04</span><p>数据边界、结算方式与 SLA</p></li>
-                </ol>
-                <button class="button button--secondary" type="button" data-scene="contact">开始沟通</button>
-              </section>
-            </div>
-          </article>
-
-          <article class="content-panel content-panel--contact" data-panel="contact" aria-hidden="true">
-            <div class="contact-layout">
-              <section class="contact-info">
-                <p class="section-index">04 / CONTACT</p>
-                <h2>联系方式</h2>
-                <p class="contact-lead">告诉我们模型、用量和部署边界，TokenVolt 将提供针对性的服务与成本方案。</p>
-                <address>
-                  <div><span>商务联系人</span><b>曹先生</b></div>
-                  <div><span>联系电话</span><a href="tel:13240000716">1324 0000 716</a></div>
-                  <div><span>办公地址</span><b>北京市顺义区安泰大街<br />9号院4号楼9层906</b></div>
-                </address>
-              </section>
-
-              <section class="lead-form-shell" aria-labelledby="lead-form-title">
-                <div class="form-heading"><div><span>预约方案评估</span><h3 id="lead-form-title">留下联系方式</h3></div><i aria-hidden="true"></i></div>
-                <form id="lead-form" novalidate>
-                  <div class="form-grid">
-                    <label><span>姓名 *</span><input name="name" type="text" autocomplete="name" required maxlength="40" placeholder="怎么称呼您" /></label>
-                    <label><span>公司 *</span><input name="company" type="text" autocomplete="organization" required maxlength="80" placeholder="公司或团队名称" /></label>
-                    <label><span>电话 *</span><input name="phone" type="tel" autocomplete="tel" required inputmode="tel" pattern="[0-9+\-\s]{7,20}" placeholder="联系电话" /></label>
-                    <label><span>邮箱 *</span><input name="email" type="email" autocomplete="email" required maxlength="100" placeholder="name@company.com" /></label>
-                  </div>
-                  <label class="message-field"><span>需求说明</span><textarea name="message" maxlength="500" rows="3" placeholder="目标模型、预计用量、部署方式或响应时延要求"></textarea></label>
-                  <label class="consent"><input name="consent" type="checkbox" required /><span>我同意 TokenVolt 仅将以上信息用于本次业务沟通。</span></label>
-                  <div class="form-footer"><button class="button button--primary" type="submit">提交咨询</button><p id="form-status" role="status" aria-live="polite"></p></div>
-                </form>
-              </section>
-            </div>
-          </article>
-        </div>
-
-        <div class="depth-meter" aria-hidden="true"><span>CHIP DEPTH</span><div class="depth-track"><i></i></div><b id="depth-value">01</b></div>
-      </section>
-
-      <div class="film-grain" aria-hidden="true"></div>
-      <div class="edge-vignette" aria-hidden="true"></div>
-    </main>
-    <script src="./script.js?v=20260926-1"></script>
-  </body>
-</html>
+                </div><p>点击标识可访问相应机构官网。上述场景为应用示例。</p></section>
+</article>
+<article class="panel" data-panel="about" hidden>
+ <div class="heading"><div><p class="kicker">05　/　ABOUT TOKENVOLT</p><h2>关于我们</h2></div><p></p></div>
+ <div class="about-grid"><section><h3>北京贰零贰零科技发展有限公司</h3>
+  <p>TokenVolt 是我们面向企业的模型服务品牌。我们通过统一的 API 网关连接不同模型服务，协助企业选择合适的模型、对接现有系统、管理调用权限和核对费用。</p>
+  <p>客户提出应用场景和用量需求后，商务团队确认可提供的模型版本、单价及结算方式。技术团队协助联调接口，并为上线后的调用问题提供支持。</p>
+  <p>行业资讯栏目提供模型选型、软件开发与成本核算等实务文章。读者可免费查看摘要，按篇购买全文，无需开通企业账户。</p>
+  <a class="btn plain" href="#solutions" data-scene="solutions" >了解解决方案<svg aria-hidden="true" class="arr" viewBox="0 0 20 20"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a></section>
+  <section class="company"><h3>企业信息</h3><dl><dt>官网</dt><dd>www.tokenvolt.net</dd><dt>注册地址</dt><dd>北京市顺义区安泰大街9号院4号楼9层906</dd><dt>邮政编码</dt><dd>101300</dd><dt>商务邮箱</dt><dd><a href="mailto:contact@erlingerling.com">contact@erlingerling.com</a></dd><dt>联系电话</dt><dd><a href="tel:13240000716">132 4000 0716</a></dd></dl></section></div>
+</article>
+<article class="panel" data-panel="contact" hidden>
+ <div class="contact-grid"><section>
+ <p class="kicker">06　/　CONTACT</p><h2>申请开通</h2>
+ <p class="intro">企业注册采用人工开户方式，由商务团队核实需求后开通。提交申请不会自动开通服务或产生费用。</p>
+ <ol class="steps"><li>提交企业信息和模型需求</li><li>确认版本、报价及结算方式</li><li>人工开通账户，协助接入 API</li></ol>
+ <address><b>商务咨询与服务反馈</b><a href="mailto:contact@erlingerling.com">contact@erlingerling.com</a><a href="tel:13240000716">132 4000 0716</a><small>北京市顺义区安泰大街9号院4号楼9层906　101300</small>
+ <a class="issue" href="mailto:contact@erlingerling.com?subject=TokenVolt%20%E6%9C%8D%E5%8A%A1%E6%8A%95%E8%AF%89%E4%B8%8E%E4%B8%BE%E6%8A%A5">服务投诉与举报 ↗</a></address>
+ </section>
+ <form id="lead-form" method="post" action="./api/leads" novalidate>
+  <h3>企业注册申请</h3>
+  <div class="fields">
+   <label>企业名称 *<input name="company" autocomplete="organization" placeholder="请填写企业全称" required maxlength="80"/></label>
+   <label>联系人 *<input name="name" autocomplete="name" required placeholder="您的称呼" maxlength="40"/></label>
+   <label>联系电话 *<input name="phone" autocomplete="tel" type="tel" required placeholder="手机或固定电话" maxlength="20" pattern="[0-9+\-\s]{7,20}"/></label>
+   <label>工作邮箱 *<input name="email" type="email" autocomplete="email" placeholder="name@company.com" required maxlength="100"/></label>
+   <label class="full">意向服务<select id="product"><option value="">暂未确定</option><option value="DeepSeek">DeepSeek</option><option value="GLM">GLM</option><option value="Kimi">Kimi</option><option value="Seedance">Seedance</option><option value="标准模型 API">标准模型 API</option><option value="专属资源池">专属资源池</option><option value="私有化部署">私有化部署</option><option value="企业报价">企业报价</option><option value="其他咨询">其他咨询</option></select></label>
+   <label class="full">需求说明<textarea name="message" maxlength="450" rows="2" placeholder="可填写用量、并发需求或业务场景，请勿提交密钥等敏感信息。"></textarea></label>
+  </div>
+  <div class="consent"><input type="checkbox" name="consent" id="consent" required/><span><label for="consent">我已阅读并同意</label><button type="button" class="legal" data-legal="privacy">《隐私政策》</button><label for="consent">，同意将以上信息用于本次申请和业务沟通。</label></span></div>
+  <div class="submit-line"><button class="btn primary" type="submit">提交申请<svg aria-hidden="true" class="arr" viewBox="0 0 20 20"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></button><p role="status" id="form-status"></p></div>
+ </form></div>
+</article>
+</main>
+<footer>
+ <div class="identity"><span>北京贰零贰零科技发展有限公司</span><span>北京市顺义区安泰大街9号院4号楼9层906　邮编 101300</span><span><a href="tel:13240000716">132 4000 0716</a></span><span><a href="mailto:contact@erlingerling.com">contact@erlingerling.com</a></span></div>
+ <div class="links"><button type="button" class="legal" data-legal="terms">用户协议</button><i></i><a class="filing" href="https://beian.miit.gov.cn/" rel="noopener noreferrer" target="_blank" aria-label="京ICP备2026062366号-1，前往工信部查询">京ICP备2026062366号-1</a><i></i><button type="button" class="legal" data-legal="privacy">隐私政策</button></div>
+</footer>
+</div>
+<dialog id="purchase" aria-labelledby="pay-heading" aria-describedby="pay-desc pay-title pay-warning">
+ <div class="dialog-head"><h2 id="pay-heading">购买行业资讯</h2><button type="button" aria-label="关闭购买窗口" data-close>×</button></div>
+ <div class="payment-content">
+  <div class="order-header">
+   <p id="pay-desc">行业资讯需付费观看，每条收费一元。</p>
+   <p class="order-code" id="pay-id"></p><h3 id="pay-title"></h3>
+   <div class="order-total"><span>单篇全文 · PDF</span><b>¥1.00</b></div>
+  </div>
+  <div class="pay-image">
+   <strong id="pay-warning" role="note">预览模式 · 真实收款码，请勿付款</strong>
+   <img src="./assets/wechat-pay.webp" width="800" height="1088" alt="北京贰零贰零科技发展有限公司微信收款码"/>
+   <small>收款方　北京贰零贰零科技发展有限公司</small>
+  </div>
+  <div class="order-steps">
+   <h4>如何收到全文</h4>
+   <ol>
+    <li><span id="order-first">正式开放后，</span>核对收款方，微信扫码支付 1 元。每次仅购买一篇。</li>
+    <li>用收件邮箱发信至 <a href="mailto:contact@erlingerling.com">contact@erlingerling.com</a>，写明文章编号、付款时间和微信支付交易单号后 6 位。</li>
+    <li>人工核账后，我们会把 PDF 发回原邮箱。网页不会自动解锁。</li>
+   </ol>
+   <details id="mail-help"><summary>查看核账邮件模板</summary>
+    <textarea id="mail-draft" rows="6" readonly aria-label="可复制的核账邮件模板"></textarea>
+    <a class="btn small" id="mail-link" href="mailto:contact@erlingerling.com" hidden>打开邮件草稿 ↗</a>
+    <small id="mail-tip">预览不发送邮件，请勿填写真实交易信息。</small>
+   </details>
+  </div>
+  <div class="order-foot">补发或退款请联系 <a href="tel:13240000716">132 4000 0716</a> 或上方邮箱。请勿重复付款，勿发送密码、验证码或完整支付截图。<div><button type="button" class="legal" data-legal="terms">用户协议</button><button type="button" class="legal" data-legal="privacy">隐私政策</button></div></div>
+ </div>
+</dialog>
+<dialog id="privacy" aria-labelledby="privacy-heading">
+ <div class="dialog-head"><h2 id="privacy-heading">隐私政策</h2><button type="button" aria-label="关闭" data-close>×</button></div>
+ <section>
+ <p>北京贰零贰零科技发展有限公司运营 TokenVolt 官网。本政策适用于官网浏览、行业资讯购买、商务咨询与企业开户申请。客户控制台及 API 处理的数据范围和双方责任以相应的服务说明与协议为准。</p>
+ <h3>我们处理哪些信息</h3>
+ <p>访问页面时，服务器接收 IP 地址、访问时间、请求路径和浏览器信息，用于传输页面、排查异常与保障运行安全。</p>
+ <p>提交表单时，我们通过网站接收企业名称、联系人、电话和邮箱，用于核实企业需求、电话沟通和发送报价及接入资料。意向服务和需求说明可选。请勿填写密码、密钥、身份证号或客户业务数据。</p>
+ <p>购买行业资讯时，微信支付由支付服务方处理。我们通过您的邮件获取发件邮箱、文章编号、付款时间及交易单号后 6 位，与商户收款记录核对，用于核账、交付、补发及售后。若缺少必要信息，我们可能无法匹配款项。浏览摘要无需提供这些信息。</p>
+ <h3>选择与保存</h3>
+ <p>您可不提交表单，仍能浏览网站或通过电话、邮件咨询。您同意后提交的信息由负责本次申请的人员处理，仅在完成沟通与跟进所需的最短期限内保存。沟通结束且无继续处理需要时，删除或匿名化处理。购买邮件及核账信息仅限经授权的经办人员使用，交付与售后完成后删除或匿名化不再需要的信息。依法需留存或另行签约的信息按适用规定及协议处理。</p>
+ <h3>信息使用与保护</h3>
+ <p>我们不出售表单信息。为提供网站托管和技术支持，受托服务商应按约定目的和范围处理数据。如需向其他独立处理者提供个人信息，我们将依法履行告知、取得同意等义务。访问第三方网站时，相关服务由该网站提供。</p>
+ <h3>您的权利与联系方式</h3>
+ <p>您可以通过 <a href="mailto:contact@erlingerling.com">contact@erlingerling.com</a> 或 <a href="tel:13240000716">132 4000 0716</a> 申请查阅、复制、更正、删除信息、撤回同意或提出投诉。核实身份后我们会依法处理。撤回不影响此前基于同意进行的处理。</p>
+ </section>
+</dialog>
+<dialog id="terms" aria-labelledby="terms-heading">
+ <div class="dialog-head"><h2 id="terms-heading">官网用户协议</h2><button type="button" aria-label="关闭" data-close>×</button></div>
+ <section>
+ <p>北京贰零贰零科技发展有限公司通过 TokenVolt 官网提供企业模型服务介绍、按篇付费资讯和开户申请渠道。使用前请阅读本协议。</p>
+ <h3>企业申请与服务开通</h3>
+ <p>请在获企业授权后提交真实、有效的联络资料。提交申请仅表示希望与我们沟通。双方另行确认模型版本、适用价格、计量单位、结算方式及服务条款后，由商务团队人工开通相应服务。</p>
+ <h3>计费和使用限制</h3>
+ <p>实际费用按双方确认的计费规则与服务用量核算。对账时如有疑问，请提供账期、模型名称与请求编号，勿发送完整密钥。</p>
+ <p>请妥善保存账户与访问凭据。不得利用本网站非法收集他人信息、提交侵权材料或干扰网站正常运行。模型使用、数据处理、停用与退款安排在实际开通前另行确认。</p>
+ <h3>行业资讯的购买和售后</h3>
+ <p>资讯摘要免费，单篇 PDF 全文 1 元，一次付费，无自动续费。购买无需注册，与企业模型服务分开计费。购买前请确认文章标题、价格和收款主体。预览期间不受理付款，误付请尽快联系我们核查。</p>
+ <p>正式开放后，请按购买窗口的提示付款并发信核账。核实款项后，我们将全文发回您的发件邮箱。邮箱有误、未收到或附件无法打开时，请联系补发。重复支付、金额有误、无法交付或其他退款申请，由工作人员核实后依法办理并通过邮件反馈。严禁未经授权转售或公开传播全文。</p>
+ <h3>内容与外部链接</h3>
+ <p>网站中的商标、标识和作品归相应权利人所有。外部链接供查询相关信息使用，第三方网站的服务规则由其运营者提供。</p>
+ <h3>沟通与争议解决</h3>
+ <p>服务咨询、投诉和举报可通过 <a href="mailto:contact@erlingerling.com">contact@erlingerling.com</a> 或 <a href="tel:13240000716">132 4000 0716</a> 提出。请说明问题和发生时间。我们收到后将核实相关情况并通过您提供的联系方式反馈。发生争议时可先协商解决，协商不成可依法向有管辖权的人民法院提起诉讼。</p>
+ </section>
+</dialog>
+<script src="./script.js?v=20261216-icp3"></script>
+</body></html>
