@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="260" viewBox="0 0 420 130">
+<defs><linearGradient id="g" x1="0%" x2="100%" y1="100%" y2="0%"><stop stop-color="#007eba"/><stop offset="1" stop-color="#4ef1cc"/></linearGradient>
+<linearGradient id="f" x1="0%" x2="100%" y1="0%" y2="90%"><stop stop-color="#007eba" stop-opacity=".95"/><stop offset="1" stop-color="#4ef1cc" stop-opacity=".18"/></linearGradient>
+<radialGradient id="air"><stop stop-color="#007eba" stop-opacity=".42"/><stop offset="1" stop-color="#007eba" stop-opacity="0"/></radialGradient>
+<pattern id="grid" patternUnits="userSpaceOnUse" width="12" height="12"><circle cx="6" cy="6" r=".65" fill="#4ef1cc" opacity=".3"/></pattern>
+<filter id="blur" x="-40%" y="-45%" width="180%" height="190%"><feGaussianBlur stdDeviation="4"/></filter>
+<g id="art" fill="none" stroke="url(#g)" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.3"><rect x="75" y="38" width="101" height="60" rx="7" fill="#072038" stroke="#80dfff"/><path d="M79 86l35.349999999999994 -31.200000000000003 24.24 16.8 16.16 -11.4 17.25 25.8v8h-93z" fill="url(#f)"/><circle cx="148.73000000000002" cy="53.0" r="5" fill="#92eeff" stroke="none"/><rect x="244" y="38" width="101" height="60" rx="7" fill="#072038" stroke="#80dfff"/><path d="M248 86l35.349999999999994 -31.200000000000003 24.24 16.8 16.16 -11.4 17.25 25.8v8h-93z" fill="url(#f)"/><circle cx="317.73" cy="53.0" r="5" fill="#92eeff" stroke="none"/><rect x="139" y="19" width="142" height="92" rx="7" fill="#072038" stroke="#80dfff"/><path d="M143 99l49.699999999999996 -47.84 34.08 25.76 22.72 -17.48 27.5 39.56v8h-134z" fill="url(#f)"/><circle cx="242.66" cy="42.0" r="5" fill="#92eeff" stroke="none"/><circle cx="210" cy="65" r="20" fill="#0b355f" stroke="#90fff6"/><path d="M205 55l15 10-15 10z" fill="#fff" stroke="none"/></g></defs>
+<path fill="#061321" d="M0 0h420v130H0z"/><ellipse cx="230" cy="70" rx="214" ry="137" fill="url(#air)"/><path fill="url(#grid)" d="M0 0h420v130H0z"/>
+<g stroke="#4ef1cc" opacity=".13" fill="none"><path d="M0 65h420M210 0v130"/><ellipse cx="210" cy="65" rx="160" ry="55"/><ellipse cx="210" cy="65" rx="122" ry="43"/></g>
+<use href="#art" filter="url(#blur)" opacity=".62"/><use href="#art"/>
+</svg>

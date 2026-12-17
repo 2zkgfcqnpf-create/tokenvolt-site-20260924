@@ -4,16 +4,16 @@
   const root = document.getElementById("experience");
   const canvas = document.getElementById("circuit-canvas");
   const ctx = canvas.getContext("2d", { alpha: true });
-  const enableCanvasEffects = true;
+  const enableCanvasEffects = Boolean(ctx);
   canvas.hidden = !enableCanvasEffects;
   const controls = Array.from(document.querySelectorAll("[data-scene]"));
   const navItems = Array.from(document.querySelectorAll(".nav-item"));
   const panels = Array.from(document.querySelectorAll("[data-panel]"));
-  const depthValue = document.getElementById("depth-value");
+  const stage = document.querySelector(".visual-stage");
   const leadForm = document.getElementById("lead-form");
   const formStatus = document.getElementById("form-status");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const sceneOrder = ["home", "solutions", "cases", "about", "contact"];
+  const sceneOrder = panels.map(panel => panel.dataset.panel);
   const chargeDuration = 4200;
 
   const sceneConfig = {
@@ -94,6 +94,8 @@
     },
   };
 
+  sceneConfig.models = { ...sceneConfig.solutions, depth: 3 };
+  sceneConfig.insights = { ...sceneConfig.cases, depth: 5 };
   const state = {
     view: "home",
     width: 0,
@@ -109,8 +111,9 @@
   const frameInterval = 1000 / 30;
 
   function resize() {
-    state.width = window.innerWidth;
-    state.height = window.innerHeight;
+    if (!enableCanvasEffects) return;
+    state.width = stage.clientWidth;
+    state.height = stage.clientHeight;
     state.dpr = Math.min(1.5, window.devicePixelRatio || 1);
     canvas.width = Math.round(state.width * state.dpr);
     canvas.height = Math.round(state.height * state.dpr);
@@ -297,131 +300,148 @@
     state.burst = state.reducedMotion ? 0.22 : 1;
   }
 
-  function setView(view, updateHash = true) {
-    if (!sceneConfig[view]) return;
-    const config = sceneConfig[view];
-    state.view = view;
-    root.dataset.view = view;
-    root.style.setProperty("--pulse-x", `${config.pulse[0] * 100}%`);
-    root.style.setProperty("--pulse-y", `${config.pulse[1] * 100}%`);
-    root.style.setProperty("--depth", `${config.depth * 20}%`);
-    depthValue.textContent = String(config.depth).padStart(2, "0");
-
-    navItems.forEach((item) => {
-      const active = item.dataset.scene === view;
-      item.classList.toggle("is-active", active);
-      if (active) item.setAttribute("aria-current", "page");
-      else item.removeAttribute("aria-current");
-    });
-
-    panels.forEach((panel) => {
-      const active = panel.dataset.panel === view;
-      panel.classList.toggle("is-active", active);
-      panel.setAttribute("aria-hidden", String(!active));
-      if (active) {
-        panel.scrollTop = 0;
-        const scrollSurface = panel.querySelector(".panel-inner--wide");
-        if (scrollSurface) scrollSurface.scrollTop = 0;
-      }
-    });
-
-    if (updateHash && window.location.hash !== `#${view}`) history.replaceState(null, "", `#${view}`);
-    charge();
-    if (enableCanvasEffects) requestAnimationFrame(draw);
+  const byId = id => document.getElementById(id);
+  const toggle = byId("toggle");
+  const filterButtons = Array.from(document.querySelectorAll("[data-filter]"));
+  const modelList = Array.from(document.querySelectorAll("[data-model]"));
+  const offline = location.protocol === "file:" || !root.dataset.leadEndpoint;
+  const buying = byId("purchase");
+  const salesOpen = !offline && location.protocol === "https:" && root.dataset.sales === "live";
+  const warning = byId("pay-warning");
+  if(salesOpen){
+    byId("order-first").hidden=true;
+    warning.textContent="微信扫码支付 1 元，请先核对收款方";
+    warning.classList.add("enabled");
+    byId("mail-link").hidden=false;
+    byId("mail-tip").textContent="请补全信息后自行发送。也可复制上方内容，在常用邮箱撰写。";
   }
+  document.querySelectorAll("[data-issue]").forEach(item=>item.addEventListener("click",()=>{
+    const {issue,title}=item.dataset;
+    byId("pay-id").textContent=issue;
+    byId("pay-title").textContent=title;
+    const subject="行业资讯核账申请 · "+issue;
+    const message=["文章编号　"+issue,"标题　"+title,"金额　1.00 元","付款时间（北京时间，精确到分）　____","微信支付交易单号后 6 位　____","请核账后回复本邮箱并附上全文，谢谢。"].join("\r\n");
+    byId("mail-draft").value="主题　"+subject+"\r\n\r\n"+message;
+    byId("mail-help").open=false;
+    if(salesOpen) byId("mail-link").href="mailto:contact@erlingerling.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(message);
+    buying.showModal();
+    buying.scrollTop=0;
+  }));
 
-  function markInvalidFields() {
-    Array.from(leadForm.elements).forEach((field) => {
-      if (field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement) {
-        if (!field.validity.valid) field.setAttribute("aria-invalid", "true");
-        else field.removeAttribute("aria-invalid");
-      }
+  function menu(open) {
+    root.classList.toggle("menu-open",open);
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label",open ? "收起导航" : "展开导航");
+  }
+  function filter(value) {
+    filterButtons.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.filter === value)));
+    modelList.forEach(item => {
+      item.hidden = value !== "all" && !item.dataset.cats.split(" ").includes(value);
+      if (item.hidden) item.open = false;
     });
   }
-
-  async function submitLead(event) {
-    event.preventDefault();
-    formStatus.className = "";
-    formStatus.textContent = "";
-    markInvalidFields();
-    if (!leadForm.checkValidity()) {
-      formStatus.className = "is-error";
-      formStatus.textContent = "请完整填写必填项，并确认信息用途。";
-      leadForm.querySelector(":invalid")?.focus();
-      return;
-    }
-
-    const payload = Object.fromEntries(new FormData(leadForm).entries());
-    const endpoint = root.dataset.leadEndpoint.trim();
-    if (!endpoint) {
-      formStatus.className = "is-success";
-      formStatus.textContent = "信息格式已校验。正式上线时接入企业线索系统后即可提交。";
-      return;
-    }
-
-    const submitButton = leadForm.querySelector("button[type='submit']");
-    submitButton.disabled = true;
-    submitButton.setAttribute("aria-busy", "true");
-    submitButton.textContent = "提交中…";
-    const controller = new AbortController();
-    const timeout = window.setTimeout(() => controller.abort(), 12000);
-    try {
-      const response = await fetch(endpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-        signal: controller.signal,
-      });
-      const result = await response.json().catch(() => ({}));
-      if (!response.ok || !result.ok) throw new Error(result.message || "submit failed");
-      leadForm.reset();
-      formStatus.className = "is-success";
-      formStatus.textContent = "已提交成功，我们会尽快与您联系。";
-    } catch (error) {
-      formStatus.className = "is-error";
-      formStatus.textContent = error.name === "AbortError"
-        ? "提交超时，请稍后重试或拨打 1324 0000 716。"
-        : "暂未提交成功，请稍后重试或拨打 1324 0000 716。";
-    } finally {
-      window.clearTimeout(timeout);
-      submitButton.disabled = false;
-      submitButton.removeAttribute("aria-busy");
-      submitButton.textContent = "提交咨询";
-    }
-  }
-
-  controls.forEach((control) => {
-    control.addEventListener("click", (event) => {
-      if (control.tagName === "A") event.preventDefault();
-      setView(control.dataset.scene);
+  filterButtons.forEach(btn => btn.addEventListener("click",()=>filter(btn.dataset.filter)));
+  filter("all");
+  modelList.forEach(item=>item.addEventListener("toggle",()=>{
+    if (item.open) modelList.forEach(other=>{if(other!==item) other.open=false;});
+  }));
+  toggle.addEventListener("click",()=>menu(!root.classList.contains("menu-open")));
+  document.addEventListener("click", e=> {if(!e.target.closest("header")) menu(false);});
+  document.addEventListener("keydown", e=> {
+    if(e.key==="Escape" && root.classList.contains("menu-open")){menu(false);toggle.focus();}
+  });
+  document.querySelectorAll("[data-legal]").forEach(btn=>btn.addEventListener("click",()=>{
+    const dialog=byId(btn.dataset.legal);
+    dialog.showModal();
+    dialog.scrollTop=0;
+  }));
+  document.querySelectorAll("dialog").forEach(d=>{
+    d.querySelector("[data-close]").onclick=()=>d.close();
+    d.addEventListener("click", e=>{
+      const box=d.getBoundingClientRect();
+      if(e.target===d&&(e.clientX<box.left||e.clientX>box.right||e.clientY<box.top||e.clientY>box.bottom))d.close();
     });
   });
-  leadForm.addEventListener("submit", submitLead);
-  leadForm.addEventListener("input", (event) => {
-    event.target.removeAttribute?.("aria-invalid");
-    formStatus.textContent = "";
-    formStatus.className = "";
-  });
-  window.addEventListener("hashchange", () => {
-    const view = window.location.hash.slice(1);
-    if (sceneOrder.includes(view)) setView(view, false);
-  });
-  window.addEventListener("resize", () => {
+  function setView(view, updateHash = false, focus = false) {
+    if(!sceneOrder.includes(view)) view="home";
+    state.view=view;
+    root.dataset.view=view;
+    const config=sceneConfig[view];
+    root.style.setProperty("--pulse-x",config.pulse[0]*100+"%");
+    root.style.setProperty("--pulse-y",config.pulse[1]*100+"%");
+    menu(false);
+    navItems.forEach(el=>{
+      if(el.dataset.scene===view) el.setAttribute("aria-current","page");
+      else el.removeAttribute("aria-current");
+    });
+    panels.forEach(panel=>panel.hidden=panel.dataset.panel!==view);
+    const active=panels.find(panel=>!panel.hidden);
+    if(updateHash && location.hash !== "#"+view){
+      try { history.pushState(null,"","#"+view); } catch (_) {location.hash=view;}
+    }
+    if(focus){
+      const heading=active.querySelector("h1,h2");
+      heading.tabIndex=-1;
+      heading.focus({preventScroll:true});
+    }
+    window.scrollTo(0,0);
     resize();
-    if (enableCanvasEffects) requestAnimationFrame(draw);
-  }, { passive: true });
-  reducedMotion.addEventListener("change", (event) => {
-    state.reducedMotion = event.matches;
-    if (enableCanvasEffects) requestAnimationFrame(draw);
+    charge();
+    if(enableCanvasEffects) requestAnimationFrame(draw);
+  }
+  controls.forEach(control=>control.addEventListener("click",e=>{
+    if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
+    e.preventDefault();
+    const {scene,product,open}=control.dataset;
+    if(product) byId("product").value=product;
+    if(scene==="models"){
+      filter("all");
+      modelList.forEach(item=>item.open=item.dataset.model===open);
+    }
+    setView(scene,true,true);
+    if(open){
+      const selected=modelList.find(item=>item.open);
+      if(selected)requestAnimationFrame(()=>selected.scrollIntoView({block:"nearest"}));
+    }
+  }));
+  window.addEventListener("hashchange",()=>setView(location.hash.slice(1),false,true));
+  window.addEventListener("resize",()=>{resize();if(enableCanvasEffects)requestAnimationFrame(draw);});
+  reducedMotion.addEventListener("change",e=>{state.reducedMotion=e.matches;if(enableCanvasEffects)requestAnimationFrame(draw);});
+  if(window.ResizeObserver)new ResizeObserver(()=>{resize();if(enableCanvasEffects)requestAnimationFrame(draw);}).observe(stage);
+  const send=leadForm.querySelector("button[type=submit]");
+  if(offline){
+    send.textContent="检查填写";
+    const preview=document.createElement("p");
+    preview.className="preview";
+    preview.textContent="离线预览仅校验表单，不发送数据。正式申请请联系商务邮箱。";
+    send.closest(".submit-line").before(preview);
+  }
+  const idleLabel=send.innerHTML;
+  function status(str,err=false){formStatus.textContent=str;formStatus.classList.toggle("error",err);}
+  leadForm.addEventListener("input",e=>{e.target.removeAttribute("aria-invalid");status("");});
+  leadForm.addEventListener("submit",async e=>{
+    e.preventDefault();if(send.disabled)return;
+    const data=Object.fromEntries(new FormData(leadForm));
+    for(const k of ["name","company","phone","email","message"]) data[k]=data[k].trim();
+    for(const el of leadForm.querySelectorAll("[required]")){
+      if(!el.checkValidity()||!data[el.name]||(el.name==="phone"&&data.phone.replace(/\D/g,"").length<7)||(el.name==="email"&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email))){
+        el.setAttribute("aria-invalid","true");el.focus();
+        status(el.name==="consent"?"请先阅读并同意隐私政策。":"请检查"+el.closest("label").firstChild.textContent.replace(" *","")+"。",true);return;
+      }
+    }
+    if(offline){status("填写完整，预览模式未发送。");return;}
+    const service=byId("product").value;
+    data.message=["企业开户与咨询"+(service?" · "+service:""),data.message].filter(Boolean).join("\n");
+    send.disabled=true;send.textContent="正在提交";status("");
+    const controller=new AbortController();
+    const timer=setTimeout(()=>controller.abort(),12000);
+    try{
+      const res=await fetch(root.dataset.leadEndpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data),signal:controller.signal});
+      if(!res.ok||!(await res.json()).ok)throw new Error();
+      status("已收到申请，商务团队将与您联系。");leadForm.reset();
+    }catch(_){status("暂未确认提交结果，请通过电话或邮箱联系商务团队。",true);}
+    finally{send.disabled=false;send.innerHTML=idleLabel;clearTimeout(timer);}
   });
-
-  ["./tokenvolt-chip-approved-master.png", "./assets/chip-interior.png"].forEach((source) => {
-    const image = new Image();
-    image.src = source;
-  });
-
-  const initialView = window.location.hash.slice(1);
-  resize();
-  setView(sceneOrder.includes(initialView) ? initialView : "home", false);
-  if (enableCanvasEffects) requestAnimationFrame(animate);
+  setView(location.hash.slice(1));
+  if(enableCanvasEffects)requestAnimationFrame(animate);
 })();
